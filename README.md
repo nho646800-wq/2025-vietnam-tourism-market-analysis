@@ -1,13 +1,12 @@
-# 🇻🇳 Vietnam Tourism Market Analysis
-### Strategic Market Intelligence for Abercrombie & Kent – Vietnam Territory
+# Decomposing Vietnam’s 2025 21.5M-Arrival Surge: A Macro Seasonality & Booking-Level Data Analytics Project
 
-> **Role:** Lead Strategic Data Analyst & Consultant  
-> **Stakeholder:** Mr. Shawn Johnson, Senior Vice President of Trade Sales, Abercrombie & Kent  
-> **Deliverable:** Data-driven market entry and sales growth recommendations for A&K's Ho Chi Minh City branch
+**Authors:** Hoang Nguyen, Minh Quang Nguyen
+
+> An independent data analysis project dissecting Vietnam’s major international source markets and micro-level traveler behavior to inform marketing and sales recommendations in a mock pitch to an Abercrombie & Kent (A&K) sales executive.
 
 ---
 
-## 📁 Repository Contents
+## Repository Contents
 
 | File | Description |
 |------|-------------|
@@ -18,7 +17,7 @@
 
 ---
 
-## 🎯 Project Overview
+## Project Overview
 
 Vietnam's tourism sector hit **21.5 million international arrivals in 2025** (+22% YoY), contributing ~8.8% of GDP. This analysis was scoped specifically to A&K's Vietnam branch — a luxury travel operator — to identify **where growth opportunity lies beyond their existing American and European clientele**.
 
@@ -33,7 +32,7 @@ Vietnam's tourism sector hit **21.5 million international arrivals in 2025** (+2
 
 ---
 
-## 🗄️ Data Sources
+## Data Sources
 
 | Dataset | Source | Type | Method |
 |---------|--------|------|--------|
@@ -42,14 +41,14 @@ Vietnam's tourism sector hit **21.5 million international arrivals in 2025** (+2
 
 ---
 
-## 🧹 Data Cleaning Methodology
+## Data Cleaning Methodology
 
 **Micro dataset (Kaggle):**
 - Removed non-analytical columns (booking ID, customer ID, payment method, booking date)
 - Eliminated duplicates using Excel's Remove Duplicates function
 - Standardized destination naming inconsistencies (e.g., encoding errors like `"H√† N·ªôi"` → `"Hà Nội"`) via Find & Replace
 - Normalized discount rate formatting to 2-decimal percentage
-- Identified missing `satisfaction` values as **Missing at Random (MAR)** — always co-occurring with `Booking Status: Cancelled` and `Revenue: 0` → applied **listwise deletion**
+- Identified missing `satisfaction` values as **Missing at Random (MAR)** as these numbers always co-occurr with `Booking Status: Cancelled` and `Revenue: 0` so we applied **listwise deletion**
 - Imputed remaining categorical nulls (`customer segment`, `channel`, `destination`, `tour type`) using **Last Observation Carried Forward (LOCF)**, appropriate given the time-series structure of the dataset
 
 **Macro dataset (VNAT):**
@@ -58,7 +57,7 @@ Vietnam's tourism sector hit **21.5 million international arrivals in 2025** (+2
 
 ---
 
-## 📊 Key Findings
+## Key Findings
 
 ### Seasonality & Destinations
 - **Top 3 destinations (2022–2025):** Phu Quoc, Da Nang, Nha Trang — all coastal cities
@@ -88,7 +87,7 @@ Vietnam's tourism sector hit **21.5 million international arrivals in 2025** (+2
 
 ---
 
-## 💡 Strategic Recommendations
+## Strategic Recommendations
 
 **1. DMC-as-a-Service Model**  
 Shift from B2C to B2B by formalizing A&K Vietnam as a **Destination Management Company** — contracting stable, recurring revenue from Chinese, Korean, and Taiwanese travel advisors whose clients already peak in Q1.
@@ -123,18 +122,6 @@ India (wedding/MICE demand) and Russia (rerouted tours post-suspension) are emer
 
 ---
 
-## Tools Used
+## Tech Stack
 
 `Microsoft Excel` · `Tableau` · `Java (web scraping)` · `VNAT Open Data` · `Kaggle` · `Microsoft PowerPoint`
-
----
-
-## Authors
-
-**Hoang Nguyen**  
-Business Analytics · Purdue University  
-nguy1462@purdue.edu
-
-**Minh Quang Nguyen**  
-Computer Science · Purdue University  
-nguy1426@purdue.edu
